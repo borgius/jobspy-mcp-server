@@ -3,7 +3,7 @@ import { z } from 'zod';
 /**
  * Job Recommendations Schema - Parameters for job recommendations
  */
-export const jobRecommendationsSchema = z.object({
+const jobRecommendationsShape = {
   skills: z.string()
     .describe('A list of skills the job seeker possesses'),
   experienceLevel: z.string()
@@ -14,7 +14,9 @@ export const jobRecommendationsSchema = z.object({
     .describe('Areas of interest for the job seeker that can help guide job recommendations'),
   jobType: z.string()
     .describe('The type of job the seeker is looking for (e.g., full-time, part-time, contract, internship)'),
-});
+};
+
+export const jobRecommendationsSchema = z.object(jobRecommendationsShape);
 
 
 /**
@@ -23,7 +25,7 @@ export const jobRecommendationsSchema = z.object({
 export const jobRecommendationsPrompt = (server) => server.prompt(
   'job_recommendations',
   'Get personalized job recommendations based on skills and preferences',
-  jobRecommendationsSchema,
+  jobRecommendationsShape,
   (inputs) => {
     return {
       messages: [
